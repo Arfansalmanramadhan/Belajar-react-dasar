@@ -1,0 +1,26 @@
+import { useState } from "react"
+function Search(props) {
+    const [search, setSearch] = useState("")
+    // const changeSearch = () => {
+    //     props.onSearch(search)
+    // }
+    const changeSearchh = () => {
+        console.log("tes")
+        props.onSearch(search)
+    }
+    const searchKeydown = (e) => {
+        if (e.key === "Enter") {
+            props.onSearch(search)
+        }
+    }
+    return (
+        <>
+            <div>
+                Cari Artikel : {" "} <input onChange={(e) => setSearch(e.target.value)} onKeyDown={searchKeydown} />
+                <button onClick={changeSearchh}>Cari</button>
+            </div>
+            <small>Ditemukan {props.totalPosts} data dengan pencarian kata {search}</small>
+        </>
+    )
+}
+export default Search
